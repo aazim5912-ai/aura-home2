@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AuraHome | Тарифы</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #0a0a0f;
+            --text-color: #ffffff;
+            --accent-color: #6c5ce7;
+            --card-bg: #151520;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Montserrat', sans-serif; }
+        body {
+            background-color: var(--bg-color); color: var(--text-color); line-height: 1.6;
+            min-height: 100vh; display: flex; flex-direction: column;
+        }
+
+        /* Шапка */
+        header {
+            position: fixed; top: 0; width: 100%; padding: 20px 50px;
+            display: flex; justify-content: space-between; align-items: center;
+            background: rgba(10, 10, 15, 0.9); backdrop-filter: blur(10px);
+            z-index: 1000; border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+        .logo { font-size: 1.5rem; font-weight: 800; letter-spacing: 2px; color: var(--text-color); text-decoration: none; }
+        .logo span { color: var(--accent-color); }
+        nav a { color: var(--text-color); text-decoration: none; margin-left: 30px; font-weight: 400; transition: color 0.3s; font-size: 0.95rem; }
+        nav a:hover { color: var(--accent-color); }
+        nav a.active { color: var(--accent-color); font-weight: 600; }
+
+        /* Контент */
+        .pricing-container { flex: 1; padding: 150px 20px 100px; max-width: 1200px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; width: 100%; }
+        .pricing-container h1 { font-size: 3rem; margin-bottom: 15px; text-align: center; color: #fff; }
+        .subtitle { color: #cccccc; margin-bottom: 60px; text-align: center; max-width: 600px; font-size: 1.1rem; }
+
+        /* Сетка тарифов (Строго в 3 колонки) */
+        .pricing-grid { 
+            display: grid; 
+            grid-template-columns: repeat(3, 1fr); /* Ровно 3 колонки */
+            gap: 30px; 
+            width: 100%; 
+            align-items: stretch; /* Растягиваем карточки на одну высоту */
+        }
+
+        .price-card {
+            background: var(--card-bg); border: 1px solid rgba(255,255,255,0.1); border-radius: 20px;
+            padding: 40px 30px; text-align: center; position: relative; transition: 0.3s;
+            display: flex; flex-direction: column;
+        }
+        .price-card:hover { transform: translateY(-10px); border-color: var(--accent-color); box-shadow: 0 15px 30px rgba(0,0,0,0.5); }
+        
+        .price-card.popular {
+            border: 2px solid var(--accent-color); background: #1a1a2e; 
+            transform: scale(1.05); /* Выделяем центральную */
+        }
+        .price-card.popular:hover { transform: scale(1.05) translateY(-10px); }
+
+        .popular-badge {
+            position: absolute; top: -15px; left: 50%; transform: translateX(-50%);
+            background: var(--accent-color); color: white; padding: 5px 20px; border-radius: 20px;
+            font-size: 0.85rem; font-weight: bold; white-space: nowrap; box-shadow: 0 5px 15px rgba(108, 92, 231, 0.4);
+        }
+
+        .price-card h3 { font-size: 1.5rem; margin-bottom: 10px; color: #fff; }
+        .price { font-size: 3.5rem; font-weight: 800; margin: 20px 0; color: #fff; }
+        .price span { font-size: 1rem; color: #a0a0b0; font-weight: 400; }
+
+        .features-list { list-style: none; margin-bottom: 30px; text-align: left; flex-grow: 1; }
+        .features-list li { margin-bottom: 12px; color: #e0e0e0; font-size: 0.95rem; display: flex; align-items: center; }
+        .features-list li::before { content: '✓'; color: var(--accent-color); margin-right: 10px; font-weight: bold; font-size: 1.2rem; }
+
+        .btn-buy {
+            padding: 15px; font-size: 1rem; font-weight: 600; color: white;
+            background: var(--accent-color); border: none; border-radius: 15px;
+            cursor: pointer; transition: all 0.3s; width: 100%;
+        }
+        .btn-buy:hover { background: #5b4bc4; transform: translateY(-2px); }
+        .btn-outline { background: transparent; border: 1px solid var(--accent-color); color: white; }
+        .btn-outline:hover { background: rgba(108, 92, 231, 0.2); }
+
+        /* Адаптивность для телефонов */
+        @media (max-width: 900px) {
+            .pricing-grid { grid-template-columns: 1fr; } /* На телефонах друг под другом */
+            .price-card.popular { transform: scale(1); }
+            .price-card.popular:hover { transform: translateY(-10px); }
+        }
+        @media (max-width: 768px) {
+            header { padding: 15px 20px; flex-direction: column; gap: 15px; }
+            nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 15px; }
+            nav a { margin: 0; font-size: 0.9rem; }
+            .pricing-container h1 { font-size: 2.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <a href="index.html" class="logo">Aura<span>Home</span></a>
+        <nav>
+            <a href="index.html">Главная</a>
+            <a href="features.html">Технологии</a>
+            <a href="demo.html">Демо-сцена</a>
+            <a href="pricing.html" class="active">Тарифы</a>
+        </nav>
+    </header>
+
+    <div class="pricing-container">
+        <h1>Выберите свой тариф</h1>
+        <p class="subtitle">Оформите подписку, чтобы ваш дом начал понимать вас без слов. Все тарифы включают базовое управление со смартфона.</p>
+
+        <div class="pricing-grid">
+            
+            <!-- Базовый -->
+            <div class="price-card">
+                <h3>Базовый</h3>
+                <div class="price">0 ₽<span>/мес</span></div>
+                <ul class="features-list">
+                    <li>Управление со смартфона</li>
+                    <li>Базовые сценарии освещения</li>
+                    <li>Без анализа мимики</li>
+                    <li>Без синхронизации браслета</li>
+                </ul>
+                <button class="btn-buy btn-outline" onclick="alert('Базовый тариф активирован!')">Начать бесплатно</button>
+            </div>
+
+            <!-- Умный (в середине) -->
+            <div class="price-card popular">
+                <div class="popular-badge">Выбор большинства</div>
+                <h3>Умный (Pro)</h3>
+                <div class="price">499 ₽<span>/мес</span></div>
+                <ul class="features-list">
+                    <li>Анализ мимики (ИИ)</li>
+                    <li>Синхронизация с браслетом</li>
+                    <li>Умная ароматерапия</li>
+                    <li>Адаптивное освещение</li>
+                </ul>
+                <button class="btn-buy" onclick="alert('Вы выбрали тариф Pro! Переходим к оплате...')">Подключить Pro</button>
+            </div>
+
+            <!-- Максимальный -->
+            <div class="price-card">
+                <h3>Максимальный</h3>
+                <div class="price">999 ₽<span>/мес</span></div>
+                <ul class="features-list">
+                    <li>Всё из тарифа Pro</li>
+                    <li>Анализ пульса и стресса</li>
+                    <li>Индивидуальные ароматы</li>
+                    <li>Приоритетная поддержка 24/7</li>
+                </ul>
+                <button class="btn-buy btn-outline" onclick="alert('Вы выбрали максимальный тариф!')">Выбрать Максимум</button>
+            </div>
+
+        </div>
+    </div>
+
+</body>
+</html>
